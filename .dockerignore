@@ -1,0 +1,25 @@
+# Dependency folders
+node_modules
+npm-debug.log
+yarn-error.log
+yarn.lock
+
+# Next.js build folders
+.next
+out
+build
+
+# Git and environment files
+.git
+.gitignore
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE and OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db

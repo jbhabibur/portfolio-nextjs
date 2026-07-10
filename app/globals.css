@@ -1,26 +1,89 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* --- Main Canvas Background & Layout --- */
+  --color-bg-main: #01080e; /* Darkest Outer Background / Canvas */
+  --color-bg-sidebar: #011221; /* Rich Deep Navy Sidebar & Project Base Boxes */
+  --color-border-line: #1e2d3d; /* Precise Grid Divider Line */
+
+  /* --- Typography / Text Colors --- */
+  --color-txt-primary: #ffffff; /* Clean White Titles */
+  --color-txt-muted: #607b96; /* Steel Slate/Gray for Comments & Subtext */
+
+  /* --- Interactive & Accent Elements --- */
+  --color-act-orange: #fea55f; /* Warm Amber for Active state, Tags & Folder Icons */
+  --color-act-blue: #4d5bce; /* Accent Blue for Links */
+  --color-act-green: #43d9ad; /* Retro Neon Teal/Green for Projects Links */
+  --color-act-pink: #e99287; /* Soft Red/Pink Accent */
+
+  /* --- Fonts Mapping --- */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* --- Base Customizations --- */
+@layer base {
+  * {
+    @apply border-border-line outline-none;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-bg-main);
+    color: var(--color-txt-muted);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
   }
 }
 
+/* --- Hero Component Custom Styles --- */
+@layer utilities {
+  /* Cyberpunk Grid Pattern Background */
+  .cyberpunk-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Morphing Shape Classes */
+  .profile-morph-shape {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+
+  .profile-morph-shape:hover {
+    border-radius: 50% 50% 50% 50%;
+  }
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+/* The entire scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+/* The track (background) */
+::-webkit-scrollbar-track {
+  background: #011221;
+}
+
+/* The handle (thumb) */
+::-webkit-scrollbar-thumb {
+  background: #4d5bce;
+  /* border-radius: 6px; */
+}
+
+/* The handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #f49f5c;
 }
